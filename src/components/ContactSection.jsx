@@ -1,33 +1,8 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { PhoneIcon, ChatBubbleBottomCenterTextIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
+import ContactForm from "./ContactForm";
 
 const ContactSection = ({ darkMode }) => {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-
-    try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
-      });
-
-      if (!res.ok) {
-        throw new Error(`Network response was not ok: ${res.status}`);
-      }
-
-      setSubmitted(true);
-      e.target.reset();
-
-    } catch (err) {
-      console.error("Form submission error:", err);
-      console.log("Error sending message. Please try again.");
-    }
-  };
   return (
     <section id="contact" className="pt-20 pb-20 transition-colors duration-400">
       <div className="container mx-auto px-6">
@@ -57,88 +32,7 @@ const ContactSection = ({ darkMode }) => {
                 : "bg-gray-50 border-gray-200 shadow-xl shadow-gray-400/30"
             }`}
           >
-            {submitted ? (
-              <div className="text-center p-10">
-                <h2 className={`text-2xl font-semibold mb-2 ${darkMode ? "text-white" : "text-gray-900"}`}>Thank you!</h2>
-                <p className={darkMode ? "text-gray-300" : "text-gray-700"}>
-                  Your message has been sent successfully. We’ll get back to you soon.
-                </p>
-              </div>
-            ) : (
-              <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
-                data-netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
-                className="space-y-5"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>
-                    Don’t fill this out if you're human: <input name="bot-field" />
-                  </label>
-                </p>
-
-                {/* Full Name */}
-                <div>
-                  <label className={`block text-sm font-medium mb-1 ${darkMode ? "text-gray-200" : "text-gray-800"}`}>Full Name</label>
-                  <input type="text" name="name" placeholder="John Doe" required
-                    className={`w-full rounded-lg px-4 py-3 focus:outline-none focus:ring-2 transition ${
-                      darkMode
-                        ? "bg-black/25 text-white placeholder-white/30 focus:ring-white/30"
-                        : "bg-white text-gray-900 placeholder-gray-500 focus:ring-gray-200"
-                    }`} 
-                  />
-                </div>
-
-                {/* Phone */}
-                <div>
-                  <label className={`block text-sm font-medium mb-1 ${darkMode ? "text-gray-200" : "text-gray-800"}`}>Phone Number</label>
-                  <input type="tel" name="phone" placeholder="(999) 123-4567" required
-                    className={`w-full rounded-lg px-4 py-3 focus:outline-none focus:ring-2 transition ${
-                      darkMode
-                        ? "bg-black/25 text-white placeholder-white/30 focus:ring-white/30"
-                        : "bg-white text-gray-900 placeholder-gray-500 focus:ring-gray-200"
-                    }`} 
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label className={`block text-sm font-medium mb-1 ${darkMode ? "text-gray-200" : "text-gray-800"}`}>Email Address</label>
-                  <input type="email" name="email" placeholder="you@email.com" required
-                    className={`w-full rounded-lg px-4 py-3 focus:outline-none focus:ring-2 transition ${
-                      darkMode
-                        ? "bg-black/25 text-white placeholder-white/30 focus:ring-white/30"
-                        : "bg-white text-gray-900 placeholder-gray-500 focus:ring-gray-200"
-                    }`} 
-                  />
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label className={`block text-sm font-medium mb-1 ${darkMode ? "text-gray-200" : "text-gray-800"}`}>Message</label>
-                  <textarea name="message" rows="4" placeholder="Tell us about your project..." required
-                    className={`w-full rounded-lg px-4 py-3 focus:outline-none focus:ring-2 transition ${
-                      darkMode
-                        ? "bg-black/25 text-white placeholder-white/30 focus:ring-white/30"
-                        : "bg-white text-gray-900 placeholder-gray-500 focus:ring-gray-200"
-                    }`} 
-                  />
-                </div>
-
-                <button type="submit"
-                  className={`w-full py-3 rounded-lg font-semibold shadow-md backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
-                    darkMode
-                      ? "bg-black/22 hover:bg-black/30 text-white"
-                      : "bg-white/24 hover:bg-white/30 text-white"
-                  }`}
-                >
-                  Request Free Estimate
-                </button>
-              </form>
-            )}
+            <ContactForm darkMode={darkMode} variant="contact" />
           </div>
         </div>
 
@@ -173,7 +67,9 @@ const ContactSection = ({ darkMode }) => {
           data-netlify-honeypot="bot-field"
         >
           <input type="hidden" name="form-name" value="contact" />
-          <input type="text" name="name" />
+          <input type="text" name="firstName" />
+          <input type="text" name="lastName" />
+          <input type="tel" name="phone" />
           <input type="email" name="email" />
           <textarea name="message"></textarea>
         </form>
