@@ -165,7 +165,7 @@ const ContactForm = ({ darkMode, variant = "hero" }) => {
         <textarea
           name="message"
           rows="4"
-          placeholder={isHero ? "Message" : "Tell us about your project..."}
+          placeholder={"Tell us about your project..."}
           required
           className={inputClassName}
         />

@@ -37,7 +37,7 @@ const AboutSection = ({ darkMode }) => {
       darkMode ? "bg-[#121212]" : "bg-white"
     }`}
   >
-      <div className="container mx-auto px-6 lg:flex lg:items-start lg:gap-12">
+      <div className="container mx-auto px-6 lg:flex lg:items-stretch lg:gap-12">
         {/* Left Column: About + Process */}
         <div className="lg:flex-1 flex flex-col justify-center gap-1">
           {/* About text */}
@@ -117,11 +117,11 @@ const AboutSection = ({ darkMode }) => {
         </div>
 
         {/* Right Column: Image */}
-        <div className="lg:flex-1 mb-8 lg:mb-0 rounded-2xl overflow-hidden shadow-2xl lg:order-last mt-6 lg:mt-7">
+        <div className="lg:flex-1 mb-8 lg:mb-0 rounded-2xl overflow-hidden shadow-2xl lg:order-last mt-6 lg:mt-0">
           <img
             src={aboutImg}
             alt="About Jersey Wood Flooring"
-            className="w-full h-full object-cover lg:h-[870px] xl:h-[720px]"
+            className="w-full h-full object-cover"
           />
         </div>
       </div>
