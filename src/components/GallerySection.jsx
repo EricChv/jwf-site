@@ -306,7 +306,7 @@ const GallerySection = ({ darkMode }) => {
     <section 
       id="gallery" 
       className={`py-20 transition-colors duration-400 ${
-        darkMode ? "bg-[#121212]" : "bg-white"
+        darkMode ? "bg-[#171717]" : "bg-white"
       }`}
     >
       <div className="container mx-auto px-6 text-center">

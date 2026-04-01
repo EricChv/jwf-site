@@ -51,7 +51,7 @@ const HeroSection = ({ darkMode }) => {
             Get a free estimate today and we’ll help you choose the right flooring for your home or business.
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <div className="mt-8 hidden lg:flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
             
             <a
               href="#gallery"
@@ -83,15 +83,28 @@ const HeroSection = ({ darkMode }) => {
 
         {/* Form */}
         <div className="flex lg:justify-end w-full">
-          <div
-            className={`backdrop-blur-xl p-8 rounded-2xl shadow-2xl w-full max-w-md text-left transition-all duration-300 hover:scale-[1.01] ${
-              darkMode
-                ? "bg-black/25 text-theme-text border border-white/10"
-                : "bg-white/16 text-theme-light-text border border-white/20"
-            }`}
-            style={{ colorScheme: darkMode ? "dark" : "light" }}
-          >
-            <ContactForm darkMode={darkMode} variant="hero" />
+          <div className="w-full max-w-md">
+            <div
+              className={`backdrop-blur-xl p-8 rounded-2xl shadow-2xl text-left transition-all duration-300 hover:scale-[1.01] ${
+                darkMode
+                  ? "bg-black/25 text-theme-text border border-white/10"
+                  : "bg-white/16 text-theme-light-text border border-white/20"
+              }`}
+              style={{ colorScheme: darkMode ? "dark" : "light" }}
+            >
+              <ContactForm darkMode={darkMode} variant="hero" />
+            </div>
+
+            <a
+              href="#gallery"
+              className={`mt-4 inline-flex w-full lg:hidden items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold border transition-all duration-300 hover:scale-[1.02] ${
+                darkMode
+                  ? "border-white/30 text-white hover:bg-white/10"
+                  : "border-white/40 text-white hover:bg-white/10"
+              }`}
+            >
+              View Recent Work
+            </a>
           </div>
         </div>
       </div>

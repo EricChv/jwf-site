@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import "yet-another-react-lightbox/styles.css";
 import "./index.css";
 
@@ -23,6 +22,18 @@ const getInitialMode = () => {
   return false; 
 };
 // ---------------------------------------------------
+
+const SectionDivider = ({ darkMode }) => (
+  <div className={`px-6 ${darkMode ? "bg-[#171717]" : "bg-white"}`}>
+    <div
+      className={`container mx-auto h-px ${
+        darkMode
+          ? "bg-linear-to-r from-transparent via-gray-600/70 to-transparent"
+          : "bg-linear-to-r from-transparent via-gray-300/90 to-transparent"
+      }`}
+    />
+  </div>
+);
 
 const App = () => {
   // Initialize state using the helper function
@@ -61,86 +72,28 @@ const App = () => {
         transition-colors duration-400
       `}
     >
-      {/* 💡 Removed toggleDarkMode prop */}
       <Navbar darkMode={darkMode} /> 
       <HeroSection darkMode={darkMode} />
       <AboutSection darkMode={darkMode} />
-      
-      {/* --- Animated Spacer Bar --- */}
-      <div className="flex justify-center py-20 bg-white dark:bg-[#121212]">
-        <motion.div
-          className={`
-            w-[330px] sm:w-[330px] md:w-[2500px] h-1 rounded-full 
-            bg-theme-light-text-muted/10 
-            dark:bg-theme-text-muted/10 
-            transition-colors duration-300
-          `}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          style={{ transformOrigin: "center" }}
-          viewport={{ once: true }}
-        />
-      </div>
+
+      <SectionDivider darkMode={darkMode} />
 
       <ServicesSection darkMode={darkMode} />
 
-      {/* --- Animated Spacer Bar --- */}
-      <div className="flex justify-center py-10 bg-white dark:bg-[#121212]">
-        <motion.div
-          className={`
-            w-[330px] sm:w-[330px] md:w-[1500px] h-1 rounded-full 
-            bg-theme-light-text-muted/10 
-            dark:bg-theme-text-muted/10 
-            transition-colors duration-300
-          `}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          style={{ transformOrigin: "center" }}
-          viewport={{ once: true }}
-        />
-      </div>
+      <SectionDivider darkMode={darkMode} />
 
       <GallerySection darkMode={darkMode} />
 
-      {/* --- Animated Spacer Bar --- */}
-      <div className="flex justify-center py-10 bg-white dark:bg-[#121212]">
-        <motion.div
-          className={`
-            w-[330px] sm:w-[330px] md:w-[1500px] h-1 rounded-full 
-            bg-theme-light-text-muted/10 
-            dark:bg-theme-text-muted/10 
-            transition-colors duration-300
-          `}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          style={{ transformOrigin: "center" }}
-          viewport={{ once: true }}
-        />
-      </div>
+      <SectionDivider darkMode={darkMode} />
+      
+      <ContactSection darkMode={darkMode} />
+
+      <SectionDivider darkMode={darkMode} />
 
       <TestimonialsSection darkMode={darkMode} />
 
-      {/* --- Animated Spacer Bar --- */}
-      <div className="flex justify-center py-10 bg-white dark:bg-[#121212]">
-        <motion.div
-          className={`
-            w-[330px] sm:w-[330px] md:w-[1500px] h-1 rounded-full 
-            bg-theme-light-text-muted/10 
-            dark:bg-theme-text-muted/10 
-            transition-colors duration-300
-          `}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          style={{ transformOrigin: "center" }}
-          viewport={{ once: true }}
-        />
-      </div>
-      
-      <ContactSection darkMode={darkMode} />
+      <SectionDivider darkMode={darkMode} />
+
       <Footer darkMode={darkMode} />
     </div>
   );

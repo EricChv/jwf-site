@@ -34,7 +34,7 @@ const AboutSection = ({ darkMode }) => {
   <section 
     id="about" 
     className={`py-20 backdrop-blur-xl transition-colors duration-400 ${
-      darkMode ? "bg-[#121212]" : "bg-white"
+      darkMode ? "bg-[#171717]" : "bg-white"
     }`}
   >
       <div className="container mx-auto px-6 lg:flex lg:items-stretch lg:gap-12">

@@ -4,7 +4,12 @@ import ContactForm from "./ContactForm";
 
 const ContactSection = ({ darkMode }) => {
   return (
-    <section id="contact" className="pt-20 pb-20 transition-colors duration-400">
+    <section
+      id="contact"
+      className={`pt-20 pb-20 transition-colors duration-400 ${
+        darkMode ? "bg-[#171717]" : "bg-white"
+      }`}
+    >
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
           <motion.h2
