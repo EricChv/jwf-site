@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import logoLight from "../assets/logoLight.webp";
 
 import { navItems } from "../constants";
@@ -7,7 +7,30 @@ import { FaInstagram, FaFacebookF, FaTiktok, FaGoogle } from "react-icons/fa";
 
 const Navbar = ({ darkMode }) => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const drawerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+
   const toggleNavbar = () => setMobileDrawerOpen(!mobileDrawerOpen);
+
+  // Close drawer when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        drawerRef.current &&
+        !drawerRef.current.contains(e.target) &&
+        menuButtonRef.current &&
+        !menuButtonRef.current.contains(e.target)
+      ) {
+        setMobileDrawerOpen(false);
+      }
+    };
+
+    if (mobileDrawerOpen) {
+      document.addEventListener("click", handleClickOutside);
+    }
+
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [mobileDrawerOpen]);
 
   return (
     <>
@@ -84,6 +107,7 @@ const Navbar = ({ darkMode }) => {
             {/* --- Mobile Hamburger --- */}
             <div className="lg:hidden">
               <button
+                ref={menuButtonRef}
                 onClick={toggleNavbar}
                 className="p-2 rounded hover:bg-gray-300/30 transition"
                 aria-label="Toggle menu"
@@ -98,6 +122,7 @@ const Navbar = ({ darkMode }) => {
 
       {/* --- Mobile Drawer --- */}
       <div
+        ref={drawerRef}
         className={`fixed top-11 left-0 w-full z-40 backdrop-blur-xl transition-all duration-300 transform ${
           mobileDrawerOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
