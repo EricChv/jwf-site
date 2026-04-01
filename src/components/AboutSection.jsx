@@ -1,24 +1,30 @@
 import aboutImg from "../assets/about-img1.webp";
 import { motion } from "framer-motion";
-import { Ruler, Hammer, CheckCircle } from "lucide-react";
+import { Ruler, ClipboardList, Hammer, CheckCircle } from "lucide-react";
 
 const processSteps = [
   {
-    title: "Free Consultation & Estimate",
+    title: "Consultation",
     description:
-      "We visit your home or business, assess your needs, and provide a transparent project estimate with no hidden fees.", // Polished description
+      "We discuss your goals, flooring type, and timeline to recommend the best approach for your space.",
     icon: <Ruler size={24} />,
   },
   {
-    title: "Precision Service Delivery",
+    title: "On-Site Quote",
     description:
-      "Our team executes the work with precision and care, maintaining a tidy work area and ensuring minimal disruption to your daily routine.", // More detailed and reassuring
+      "You receive a clear, itemized estimate with scope, materials, and expected schedule before work begins.",
+    icon: <ClipboardList size={24} />,
+  },
+  {
+    title: "Precision Installation or Refinishing",
+    description:
+      "Our crew protects your space, delivers clean workmanship, and keeps communication consistent from start to finish.",
     icon: <Hammer size={24} />,
   },
   {
-    title: "Final Review & Reveal",
+    title: "Final Walkthrough",
     description:
-      "We walk you through the finished floors, ensure your complete satisfaction, and leave your space spotless and ready to enjoy.", // Focuses on the end result
+      "We review every detail with you, confirm your satisfaction, and leave your floors ready to enjoy.",
     icon: <CheckCircle size={24} />,
   },
 ];

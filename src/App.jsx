@@ -10,6 +10,7 @@ import Navbar from "./components/Navbar";
 import ServicesSection from "./components/ServicesSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer"
+import TestimonialsSection from "./components/TestimonialsSection";
 
 // --- Helper function to determine the initial mode (System Check Only) ---
 const getInitialMode = () => {
@@ -102,6 +103,25 @@ const App = () => {
       </div>
 
       <GallerySection darkMode={darkMode} />
+
+      {/* --- Animated Spacer Bar --- */}
+      <div className="flex justify-center py-10 bg-white dark:bg-[#121212]">
+        <motion.div
+          className={`
+            w-[330px] sm:w-[330px] md:w-[1500px] h-1 rounded-full 
+            bg-theme-light-text-muted/10 
+            dark:bg-theme-text-muted/10 
+            transition-colors duration-300
+          `}
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          style={{ transformOrigin: "center" }}
+          viewport={{ once: true }}
+        />
+      </div>
+
+      <TestimonialsSection darkMode={darkMode} />
 
       {/* --- Animated Spacer Bar --- */}
       <div className="flex justify-center py-10 bg-white dark:bg-[#121212]">

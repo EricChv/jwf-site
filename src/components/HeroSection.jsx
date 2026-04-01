@@ -51,6 +51,20 @@ const HeroSection = ({ darkMode }) => {
             Get a free estimate today and we’ll help you choose the right flooring for your home or business.
           </p>
 
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            
+            <a
+              href="#gallery"
+              className={`inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold border transition-all duration-300 hover:scale-[1.02] ${
+                darkMode
+                  ? "border-white/30 text-white hover:bg-white/10"
+                  : "border-white/40 text-white hover:bg-white/10"
+              }`}
+            >
+              View Recent Work
+            </a>
+          </div>
+
           <div className="mt-6 flex flex-wrap gap-2 justify-center lg:justify-start">
             <span className={`px-3 py-1 rounded-full text-xs font-medium ${darkMode ? "bg-white/10 text-white" : "bg-white/20 text-white"}`}>
               Licensed & Insured
@@ -62,6 +76,8 @@ const HeroSection = ({ darkMode }) => {
               Union County & Nearby
             </span>
           </div>
+
+
 
         </motion.div>
 
