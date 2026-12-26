@@ -29,7 +29,7 @@ const HeroSection = ({ darkMode }) => {
         >
           <h1
             className={`text-3xl md:text-5xl font-bold leading-tight ${
-              darkMode ? "text-white" : "text-white/90"
+              darkMode ? "text-white" : "text-white"
             }`}
           >
             Professional flooring installation and refinishing in Union County, NJ.
@@ -37,7 +37,7 @@ const HeroSection = ({ darkMode }) => {
 
           <p
             className={`mt-4 text-base md:text-lg hidden lg:block ${
-              darkMode ? "text-white" : "text-white/85"
+              darkMode ? "text-white" : "text-white/95"
             }`}
           >
             Licensed and insured team delivering hardwood, vinyl, laminate, and refinishing services with clean workmanship and reliable timelines.
@@ -45,7 +45,7 @@ const HeroSection = ({ darkMode }) => {
 
           <p
             className={`mt-4 text-base md:text-lg ${
-              darkMode ? "text-white/90" : "text-white/90"
+              darkMode ? "text-white" : "text-white/95"
             }`}
           >
             Get a free estimate today and we’ll help you choose the right flooring for your home or business.

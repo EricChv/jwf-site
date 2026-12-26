@@ -7,10 +7,33 @@ import { FaInstagram, FaFacebookF, FaTiktok, FaGoogle } from "react-icons/fa";
 
 const Navbar = ({ darkMode }) => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [heroBehindHeader, setHeroBehindHeader] = useState(false);
+  const headerRef = useRef(null);
   const drawerRef = useRef(null);
   const menuButtonRef = useRef(null);
+  const headerIsDark = darkMode || !heroBehindHeader;
 
   const toggleNavbar = () => setMobileDrawerOpen(!mobileDrawerOpen);
+
+  useEffect(() => {
+    const updateHeroPosition = () => {
+      const hero = document.getElementById("home");
+      const header = headerRef.current;
+      if (!hero || !header) return;
+
+      setHeroBehindHeader(
+        hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom
+      );
+    };
+
+    updateHeroPosition();
+    window.addEventListener("scroll", updateHeroPosition, { passive: true });
+    window.addEventListener("resize", updateHeroPosition);
+    return () => {
+      window.removeEventListener("scroll", updateHeroPosition);
+      window.removeEventListener("resize", updateHeroPosition);
+    };
+  }, []);
 
   // Close drawer when clicking outside
   useEffect(() => {
@@ -36,10 +59,13 @@ const Navbar = ({ darkMode }) => {
     <>
       {/* --- Navbar --- */}
       <header
+        ref={headerRef}
         className={`fixed top-0 left-0 w-full z-50 backdrop-blur-xl shadow-md transition-all duration-500 ${
-          darkMode
-            ? "bg-black/30 text-white"
-            : "bg-white/10 text-black"
+          heroBehindHeader
+            ? darkMode
+              ? "bg-[#121212]/55 text-white"
+              : "bg-white/55 text-gray-900"
+            : "bg-black/15 text-white"
         }`}
       >
         <nav className="container mx-auto flex justify-between items-center px-1">
@@ -66,7 +92,7 @@ const Navbar = ({ darkMode }) => {
                   <li key={idx} className="group relative">
                     <div
                       className={`absolute top-full right-0 rounded shadow-lg mt-2 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300  ${
-                        darkMode ? "bg-[#0f0f0f] text-gray-200" : "bg-gray-100 text-gray-800"
+                        headerIsDark ? "bg-[#0f0f0f] text-gray-200" : "bg-gray-100 text-gray-800"
                       }`}
                     >
                       <ul className="p-3 w-44 space-y-1">
@@ -75,7 +101,7 @@ const Navbar = ({ darkMode }) => {
                             <a
                               href={child.href}
                               className={`px-3 py-2 rounded-md transition-all duration-300 ${
-                                darkMode
+                                headerIsDark
                                   ? "text-gray-200 hover:text-white hover:bg-gray-700/50"
                                   : "text-gray-800 hover:text-black hover:bg-gray-300/30"
                               }`}
@@ -92,7 +118,7 @@ const Navbar = ({ darkMode }) => {
                     <a
                       href={item.href}
                       className={`px-3 py-2 rounded-md transition-all duration-300 ${
-                        darkMode
+                        headerIsDark
                           ? "text-gray-200 hover:text-white hover:bg-gray-700/50"
                           : "text-gray-900 hover:text-black hover:bg-gray-300/30"
                       }`}
@@ -128,9 +154,9 @@ const Navbar = ({ darkMode }) => {
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
         } ${
-          darkMode 
+          headerIsDark 
           ? "bg-black/30 text-white" 
-          : "bg-white/30 text-black"
+          : "bg-white/95 text-gray-900"
         } 
         rounded-b-3xl 
         shadow-[0_8px_25px_rgba(0,0,0,0.80)] 
